@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Bonne Année 2026 🎉</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: url("https://i.postimg.cc/vHVtn7z2/IMG-20251231-WA0005.jpg") no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+#overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  color: #fff;
+  text-align: center;
+  z-index: 2;
+  animation: fadeIn 1s ease-in-out;
+}
+
+#overlay h1 {
+  font-size: 3em;
+  margin-bottom: 10px;
+  color: #ffd700;
+  text-shadow: 0 0 15px #ff9800;
+}
+
+#overlay p {
+  font-size: 1.4em;
+  margin-bottom: 15px;
+}
+
+#nameInput {
+  padding: 10px 15px;
+  font-size: 1em;
+  border-radius: 10px;
+  border: 2px solid #ffd700;
+  margin-bottom: 20px;
+}
+
+#openChampagne {
+  padding: 14px 30px;
+  font-size: 1.2em;
+  border-radius: 40px;
+  border: 2px solid #ffd700;
+  background: linear-gradient(45deg,#ffd700,#ff9800);
+  color: #000;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: bold;
+}
+
+#openChampagne:hover {
+  background: gold;
+  color: #000;
+}
+
+#finalMessage {
+  display: none;
+  font-size: 2em;
+  color: #fff;
+  text-shadow: 0 0 10px #000;
+  animation: fadeIn 1.5s ease-in-out;
+  text-align: center;
+  padding: 20px;
+}
+
+.confetti, .firework {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  opacity: 0.9;
+  z-index: 3;
+}
+
+.confetti {
+  animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-100px) rotate(0deg); }
+  100% { transform: translateY(110vh) rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+<div id="overlay">
+  <h1>🎉 Bonne Année 2026 🎉</h1>
+  <p>Inscris ton nom avant d'ouvrir le champagne :</p>
+  <input type="text" id="nameInput" placeholder="Ton nom ici">
+  <button id="openChampagne">🍾 Ouvrir le champagne ! 🍾</button>
+</div>
+
+<div id="finalMessage"></div>
+
+<script>
+document.getElementById("openChampagne").addEventListener("click", () => {
+  const name = document.getElementById("nameInput").value || "toi";
+  document.getElementById("overlay").style.display = "none";
+  document.getElementById("finalMessage").style.display = "block";
+  document.getElementById("finalMessage").innerHTML = `
+    ✨ Que cette nouvelle année t’apporte santé, joie, réussite et bonheur ✨<br><br>
+    — De la part de <strong>Gloria</strong><br>
+    ❤️ Pour ${name} ❤️
+  `;
+  createConfetti(100);
+  createFireworks(5);
+});
+
+// 🎉 Confettis
+function createConfetti(count) {
+  for(let i=0; i<count; i++){
+    const c = document.createElement("div");
+    c.classList.add("confetti");
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.backgroundColor = `hsl(${Math.random()*360}, 100%, 70%)`;
+    c.style.width = Math.random()*8 + 7 + "px";
+    c.style.height = c.style.width;
+    c.style.animationDuration = (3 + Math.random()*2) + "s";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 4000);
+  }
+}
+
+// 🎆 Feux d’artifice
+function createFireworks(count){
+  for(let i=0; i<count; i++){
+    const f = document.createElement("div");
+    f.classList.add("firework");
+    f.style.left = Math.random()*100 + "vw";
+    f.style.top = Math.random()*50 + "vh";
+    f.style.width = "5px";
+    f.style.height = "5px";
+    f.style.backgroundColor = `hsl(${Math.random()*360},100%,50%)`;
+    document.body.appendChild(f);
+    explode(f);
+  }
+}
+
+function explode(el){
+  const colors = ["#ff0000","#ffd700","#ff69b4","#00ffff","#00ff00"];
+  const fragments = 15;
+  for(let i=0;i<fragments;i++){
+    const frag = document.createElement("div");
+    frag.classList.add("firework");
+    frag.style.backgroundColor = colors[Math.floor(Math.random()*colors.length)];
+    frag.style.width = "4px";
+    frag.style.height = "4px";
+    frag.style.left = el.offsetLeft + "px";
+    frag.style.top = el.offsetTop + "px";
+    document.body.appendChild(frag);
+    const angle = Math.random()*2*Math.PI;
+    const distance = Math.random()*100 + 50;
+    frag.animate([
+      { transform: `translate(0,0)`, opacity: 1 },
+      { transform: `translate(${Math.cos(angle)*distance}px,${Math.sin(angle)*distance}px)`, opacity: 0 }
+    ], { duration: 1200, easing: 'ease-out' });
+    setTimeout(()=>frag.remove(),1200);
+  }
+  el.remove();
+}
+</script>
+
+</body>
+</html>
